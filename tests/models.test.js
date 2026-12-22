@@ -3,15 +3,35 @@ import assert from "node:assert/strict";
 import Event from "../src/models/Event.js";
 import User from "../src/models/User.js";
 
-test("User conserva sus campos e ignora los desconocidos", () => {
-  const data = {
-    firstName: "Ada",
-    lastName: "Lovelace",
-    email: "ada@example.com",
-    password: "clave-de-prueba",
-  };
+const userData = {
+  first_name: "Ana",
+  last_name: "Pérez",
+  email: "ana@mail.com",
+  password: "hash-de-prueba",
+};
 
-  assert.deepEqual({ ...new User({ ...data, extra: true }) }, data);
+test("User asigna el rol user por defecto", () => {
+  const user = new User(userData);
+
+  assert.equal(user.validateSync(), undefined);
+  assert.equal(user.role, "user");
+});
+
+test("User rechaza un rol desconocido", () => {
+  const error = new User({ ...userData, role: "root" }).validateSync();
+
+  assert.ok(error.errors.role);
+});
+
+test("User exige sus campos obligatorios", () => {
+  const error = new User({}).validateSync();
+
+  assert.deepEqual(Object.keys(error.errors).sort(), [
+    "email",
+    "first_name",
+    "last_name",
+    "password",
+  ]);
 });
 
 test("Event conserva sus campos e ignora los desconocidos", () => {
