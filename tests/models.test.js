@@ -10,28 +10,30 @@ const userData = {
   password: "hash-de-prueba",
 };
 
-test("User asigna el rol user por defecto", () => {
+test("User asigna el rol user por defecto", async () => {
   const user = new User(userData);
 
-  assert.equal(user.validateSync(), undefined);
+  await user.validate();
   assert.equal(user.role, "user");
 });
 
-test("User rechaza un rol desconocido", () => {
-  const error = new User({ ...userData, role: "root" }).validateSync();
-
-  assert.ok(error.errors.role);
+test("User rechaza un rol desconocido", async () => {
+  await assert.rejects(
+    new User({ ...userData, role: "root" }).validate(),
+    (error) => Boolean(error.errors.role),
+  );
 });
 
-test("User exige sus campos obligatorios", () => {
-  const error = new User({}).validateSync();
-
-  assert.deepEqual(Object.keys(error.errors).sort(), [
-    "email",
-    "first_name",
-    "last_name",
-    "password",
-  ]);
+test("User exige sus campos obligatorios", async () => {
+  await assert.rejects(new User({}).validate(), (error) => {
+    assert.deepEqual(Object.keys(error.errors).sort(), [
+      "email",
+      "first_name",
+      "last_name",
+      "password",
+    ]);
+    return true;
+  });
 });
 
 test("Event conserva sus campos e ignora los desconocidos", () => {
