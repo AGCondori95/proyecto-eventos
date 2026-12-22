@@ -1,7 +1,7 @@
 import * as usersRepository from "../repositories/users.repository.js";
 import { hashPassword } from "../utils/hash.js";
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
 const MIN_PASSWORD_LENGTH = 8;
 // bcrypt ignora lo que pase de 72 bytes: se rechaza en lugar de truncar en silencio
 const MAX_PASSWORD_BYTES = 72;

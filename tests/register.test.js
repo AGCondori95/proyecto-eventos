@@ -87,6 +87,7 @@ test("responde 400 si el email o la contraseña no son válidos", async () => {
   const invalid = [
     { email: "ana-mail.com" },
     { email: "ana@mail" },
+    { email: "ana@mail..com" },
     { password: "Corta12" },
     { password: "a".repeat(73) },
   ];
